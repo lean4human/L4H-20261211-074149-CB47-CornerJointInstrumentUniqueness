@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 3$ be any integer. Equip $\\mathbb C^d$ with an arbitrary ordered orthonormal basis $(\\varphi_x)_{x\\in\\mathbb Z_d}$. Write $Q(x)=|\\varphi_x\\rangle\\langle\\varphi_x|$, let $I$ denote the identity matrix, and write $\\operatorname{tr}$ for the matrix trace. Outcome indices are added modulo $d$.",
+      "id": "dimension-and-basis",
+      "lean_fragment": "  ∀ (d : ℕ), 3 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ),\n      let Mat := Matrix (Fin d) (Fin d) ℂ\n      let basis : Mat := (U : Matrix (Fin d) (Fin d) ℂ)\n      let eye : Mat := 1\n      let dim : ℂ := d\n      let Q : Fin d → Mat := fun x =>\n        basis * Matrix.single x x (1 : ℂ) * Matrix.conjTranspose basis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $s,t$, the noisy meter and the depolarizing map are\n$$\nQ_s(x)=sQ(x)+(1-s)\\frac{I}{d},\\qquad\nI_t(\\rho)=t\\rho+(1-t)\\operatorname{tr}(\\rho)\\frac{I}{d}.\n$$\nAt the corner take $s=m_1=-1/(d-1)$ and $t=m_2=-1/(d^2-1)$.",
+      "id": "parameter-minima",
+      "lean_fragment": "      let meter : Fin d → Mat := fun x => (1 / (dim - 1)) • (eye - Q x)\n      let channel : Mat → Mat := fun ρ =>\n        (1 / (dim ^ 2 - 1)) • ((dim * Matrix.trace ρ) • eye - ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the corner $(m_1,m_2)$, the joint instrument constructed in Equation Forty-Six of the paper is\n$$\n\\begin{aligned}\n\\overline{J}_x(\\rho)=\\frac{1}{d^2-1}\\Bigg(&\n  \\frac{Q(x)\\rho+\\rho Q(x)-\\rho}{d-2}\\\\\n  &+\\frac{\\displaystyle\\sum_{z\\in\\mathbb Z_d}\\operatorname{tr}(\\rho Q(z))Q(z)\n       -d\\operatorname{tr}(\\rho Q(x))Q(x)}{(d-1)(d-2)}\\\\\n  &+\\frac{d}{d-1}\\operatorname{tr}\\bigl(\\rho(I-Q(x))\\bigr)I\\Bigg).\n\\end{aligned}\n$$",
+      "id": "corner-formula",
+      "lean_fragment": "      let corner : Fin d → Mat → Mat := fun x ρ =>\n        (1 / (dim ^ 2 - 1)) •\n          ((1 / (dim - 2)) • (Q x * ρ + ρ * Q x - ρ) +\n           (1 / ((dim - 1) * (dim - 2))) •\n             ((∑ z : Fin d, Matrix.trace (ρ * Q z) • Q z) -\n               (dim * Matrix.trace (ρ * Q x)) • Q x) +\n           ((dim / (dim - 1)) * Matrix.trace (ρ * (eye - Q x))) • eye)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint instrument for these marginals is a family $(J_x)_{x\\in\\mathbb Z_d}$ of completely positive complex-linear maps from $M_d(\\mathbb C)$ to itself such that, for every $\\rho\\in M_d(\\mathbb C)$ and every $x\\in\\mathbb Z_d$,",
+      "id": "complete-positivity",
+      "lean_fragment": "      let choi : (Mat →ₗ[ℂ] Mat) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        fun T p q => T (Matrix.single p.2 q.2 (1 : ℂ)) p.1 q.1\n      ∀ (covariantOnly : Bool) (J : Fin d → (Mat →ₗ[ℂ] Mat)),\n        ((∀ x, (choi (J x)).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint instrument for these marginals is a family $(J_x)_{x\\in\\mathbb Z_d}$ of completely positive complex-linear maps from $M_d(\\mathbb C)$ to itself such that, for every $\\rho\\in M_d(\\mathbb C)$ and every $x\\in\\mathbb Z_d$,\n$$\n\\sum_{z\\in\\mathbb Z_d} J_z(\\rho)=I_{m_2}(\\rho),\\qquad\n\\operatorname{tr}(J_x(\\rho))=\\operatorname{tr}(\\rho Q_{m_1}(x)).\n$$",
+      "id": "marginal-laws",
+      "lean_fragment": "      ∀ (covariantOnly : Bool) (J : Fin d → (Mat →ₗ[ℂ] Mat)),\n        ((∀ x, (choi (J x)).PosSemidef) ∧\n          (∀ ρ : Mat, (∑ x : Fin d, J x ρ) = channel ρ) ∧\n          (∀ (x : Fin d) (ρ : Mat), Matrix.trace (J x ρ) = Matrix.trace (ρ * meter x)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $\\omega=\\exp(2\\pi\\mathrm{i}/d)$ and define $W(a,b)\\varphi_j=\\omega^{bj}\\varphi_{a+j}$. A family is Weyl covariant if, for every $a,b,z\\in\\mathbb Z_d$ and $\\rho\\in M_d(\\mathbb C)$,",
+      "id": "weyl-operators",
+      "lean_fragment": "      let root : ℂ := Complex.exp ((2 * (Real.pi : ℂ) * Complex.I) / dim)\n      let W : Fin d → Fin d → Mat := fun a b =>\n        basis * (show Mat from fun i j => if i = a + j then root ^ (b.val * j.val) else 0) *\n          Matrix.conjTranspose basis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $\\omega=\\exp(2\\pi\\mathrm{i}/d)$ and define $W(a,b)\\varphi_j=\\omega^{bj}\\varphi_{a+j}$. A family is Weyl covariant if, for every $a,b,z\\in\\mathbb Z_d$ and $\\rho\\in M_d(\\mathbb C)$,\n$$\nW(a,b)J_z(\\rho)W(a,b)^*\n  =J_{a+z}\\bigl(W(a,b)\\rho W(a,b)^*\\bigr).\n$$",
+      "id": "weyl-covariance",
+      "lean_fragment": "          (covariantOnly = true →\n            ∀ (a b z : Fin d) (ρ : Mat),\n              W a b * J z ρ * Matrix.conjTranspose (W a b) =\n                J (a + z) (W a b * ρ * Matrix.conjTranspose (W a b)))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d\\ge 3$ and every ordered orthonormal basis, is $\\overline J$ the only joint instrument for $Q_{m_1}$ and $I_{m_2}$? Is it the only one within the class of Weyl-covariant joint instruments for those same marginals? In either class, uniqueness means equality of the outcome maps at every outcome and on every input matrix.",
+      "id": "pointwise-uniqueness",
+      "lean_fragment": "      ∀ (covariantOnly : Bool) (J : Fin d → (Mat →ₗ[ℂ] Mat)),\n        ((∀ x, (choi (J x)).PosSemidef) ∧\n          (∀ ρ : Mat, (∑ x : Fin d, J x ρ) = channel ρ) ∧\n          (∀ (x : Fin d) (ρ : Mat), Matrix.trace (J x ρ) = Matrix.trace (ρ * meter x)) ∧\n          (covariantOnly = true →\n            ∀ (a b z : Fin d) (ρ : Mat),\n              W a b * J z ρ * Matrix.conjTranspose (W a b) =\n                J (a + z) (W a b * ρ * Matrix.conjTranspose (W a b)))) ↔\n        (∀ (x : Fin d) (ρ : Mat), J x ρ = corner x ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c53b5ef6b22a3fd067a7be7b6ad5628bcff3956a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the authors’ corner instrument and asks whether it is unique among all joint instruments for these marginals and among those that are Weyl covariant. Equality is tested on every outcome and every input matrix.",
+      "credit": "Claudio Carmeli, Teiko Heinosaari, and Alessandro Toigo gave the compatibility criterion, constructed the corner instrument, identified it as Weyl covariant, and asked about uniqueness in the final paragraph of Section Five of their February 2025 preprint.",
+      "motivation": "Deferred measurement preserves the freedom to choose a later measurement. At the corner where both noise parameters take their smallest admissible values, the question is whether the two marginals determine the entire joint instrument.",
+      "statement": "At the corner $(m_1,m_2)$, the joint instrument constructed in Equation Forty-Six of the paper is\n$$\n\\begin{aligned}\n\\overline{J}_x(\\rho)=\\frac{1}{d^2-1}\\Bigg(&\n  \\frac{Q(x)\\rho+\\rho Q(x)-\\rho}{d-2}\\\\\n  &+\\frac{\\displaystyle\\sum_{z\\in\\mathbb Z_d}\\operatorname{tr}(\\rho Q(z))Q(z)\n       -d\\operatorname{tr}(\\rho Q(x))Q(x)}{(d-1)(d-2)}\\\\\n  &+\\frac{d}{d-1}\\operatorname{tr}\\bigl(\\rho(I-Q(x))\\bigr)I\\Bigg).\n\\end{aligned}\n$$\n\nFor every $d\\ge 3$ and every ordered orthonormal basis, is $\\overline J$ the only joint instrument for $Q_{m_1}$ and $I_{m_2}$? Is it the only one within the class of Weyl-covariant joint instruments for those same marginals? In either class, uniqueness means equality of the outcome maps at every outcome and on every input matrix.",
+      "title": "Uniqueness of the corner joint instrument for a noisy sharp meter and a depolarizing channel"
+    },
+    "zh": {
+      "contribution": "冻结命题询问作者构造的角点联合仪器，在具有指定边缘的全体联合仪器中是否唯一，也询问在 Weyl 协变的限制下是否唯一。比较覆盖每个结果和每个输入矩阵。",
+      "credit": "Claudio Carmeli、Teiko Heinosaari 和 Alessandro Toigo 给出相容性判据，构造角点联合仪器并指出它具有 Weyl 协变性，又在二〇二五年二月预印本第五节末段提出唯一性问题。",
+      "motivation": "延迟测量保留了以后选择测量的自由。当测量和信道的噪声参数同时取各自最小容许值时，问题是这两个边缘是否决定整个联合仪器。",
+      "statement": "论文式四十六给出的角点 $(m_1,m_2)$ 联合仪器为\n$$\n\\begin{aligned}\n\\overline{J}_x(\\rho)=\\frac{1}{d^2-1}\\Bigg(&\n  \\frac{Q(x)\\rho+\\rho Q(x)-\\rho}{d-2}\\\\\n  &+\\frac{\\displaystyle\\sum_{z\\in\\mathbb Z_d}\\operatorname{tr}(\\rho Q(z))Q(z)\n       -d\\operatorname{tr}(\\rho Q(x))Q(x)}{(d-1)(d-2)}\\\\\n  &+\\frac{d}{d-1}\\operatorname{tr}\\bigl(\\rho(I-Q(x))\\bigr)I\\Bigg).\n\\end{aligned}\n$$\n\n对每个 $d\\ge 3$ 和每组有序标准正交基，$\\overline J$ 是否为 $Q_{m_1}$ 与 $I_{m_2}$ 的唯一联合仪器？若只考虑具有同样边缘的 Weyl 协变联合仪器，它是否唯一？在任一类别中，唯一性都指每个结果对应的映射在所有输入矩阵上相等。",
+      "title": "含噪锐测量与去极化信道在角点的联合仪器唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074149-CB47-CornerJointInstrumentUniqueness",
+  "review_scope": {
+    "boundary_cases": "The corner is compatible exactly in dimensions at least three. The first eligible dimension is included and all denominators of the corner formula are nonzero in the stated range.",
+    "correspondence": {
+      "conclusion": "In each class, membership is equivalent to agreeing with the specified corner instrument at every outcome on every matrix input. The reverse direction uses the source construction and its covariance.",
+      "correspondence": "The three summands and coefficients are those of Equation Forty-Six. The marginal sum and trace pairing express Equation Nineteen. The finite shift, phase and conjugation express Equations Fifty-Three and Fifty-Six.",
+      "definitions": "Columns of the unitary matrix represent an ordered orthonormal basis. Conjugating a diagonal matrix unit gives the basis projection. The target specializes the noisy meter and depolarizing channel to their minimum admissible parameters and expresses complete positivity by the Choi criterion.",
+      "hypotheses": "The dimension is at least three. Candidates consist of complex-linear maps with positive semidefinite Choi matrices and the two designated marginals. Weyl covariance is required exactly in the restricted class.",
+      "reviewer": "site-review-23d2Ng2CJQflLI4Ae2_MlKGcVnyyFaJL-nAlQCYLvec",
+      "scope": "The target covers the simultaneous parameter minima. The lower arc of Equation Forty-Four and the upper boundary of Equation Forty-Three correspond to separate questions.",
+      "source_statement": "The final paragraph of Section Five on page thirty-three asks if the corner instrument of Equation Forty-Six is unique and explicitly asks about uniqueness within the Weyl covariant class. The same paragraph separately refers to a lower arc instrument."
+    },
+    "dependencies": "The formulation uses the finite matrix Choi criterion, trace-adjoint pairing, and Weyl shift and phase matrices. The adjacent upper boundary proof concerns a separate meter parameter and formula.",
+    "domains": "Natural dimensions starting at three cover the relevant integer dimensions. Finite indices with modular addition represent cyclic outcomes. Inputs and outputs are all square complex matrices of the chosen dimension.",
+    "nonvacuity": "Pages twenty-four and thirty-two establish the existence of the corner joint instrument. Page twenty-nine identifies the specified instrument as Weyl covariant, supplying an element of each class.",
+    "preparer": "site-publication-c53b5ef6b22a3fd067a7be7b6ad5628bcff3956a",
+    "reviewer": "site-review-23d2Ng2CJQflLI4Ae2_MlKGcVnyyFaJL-nAlQCYLvec",
+    "source_sha256": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181",
+    "target_digest": "4b7362c517d3b950e4c8afb4bcb6163d9445250829b9df83975f8f0b096a8923"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claudio Carmeli",
+      "Teiko Heinosaari",
+      "Alessandro Toigo"
+    ],
+    "locator": "ArXiv preprint of February twenty-seventh, twenty twenty-five. Section Five, final paragraph on page thirty-three, asks about the instrument in Equation Forty-Six on page twenty-four. Equation Nineteen gives the marginals and Equation Fifty-Six gives covariance.",
+    "path": "README.md",
+    "prior_credit": "Carmeli, Heinosaari, and Toigo constructed the corner instrument, determined its compatibility range, and raised the uniqueness question for joint instruments, including the Weyl-covariant class.",
+    "revision": "c53b5ef6b22a3fd067a7be7b6ad5628bcff3956a",
+    "sha256": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181"
+  },
+  "source_digest": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181",
+  "sources": {
+    "README.md": {
+      "sha256": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 3 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ),\n      let Mat := Matrix (Fin d) (Fin d) ℂ\n      let basis : Mat := (U : Matrix (Fin d) (Fin d) ℂ)\n      let eye : Mat := 1\n      let dim : ℂ := d\n      let Q : Fin d → Mat := fun x =>\n        basis * Matrix.single x x (1 : ℂ) * Matrix.conjTranspose basis\n      let meter : Fin d → Mat := fun x => (1 / (dim - 1)) • (eye - Q x)\n      let channel : Mat → Mat := fun ρ =>\n        (1 / (dim ^ 2 - 1)) • ((dim * Matrix.trace ρ) • eye - ρ)\n      let corner : Fin d → Mat → Mat := fun x ρ =>\n        (1 / (dim ^ 2 - 1)) •\n          ((1 / (dim - 2)) • (Q x * ρ + ρ * Q x - ρ) +\n           (1 / ((dim - 1) * (dim - 2))) •\n             ((∑ z : Fin d, Matrix.trace (ρ * Q z) • Q z) -\n               (dim * Matrix.trace (ρ * Q x)) • Q x) +\n           ((dim / (dim - 1)) * Matrix.trace (ρ * (eye - Q x))) • eye)\n      let root : ℂ := Complex.exp ((2 * (Real.pi : ℂ) * Complex.I) / dim)\n      let W : Fin d → Fin d → Mat := fun a b =>\n        basis * (show Mat from fun i j => if i = a + j then root ^ (b.val * j.val) else 0) *\n          Matrix.conjTranspose basis\n      let choi : (Mat →ₗ[ℂ] Mat) → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n        fun T p q => T (Matrix.single p.2 q.2 (1 : ℂ)) p.1 q.1\n      ∀ (covariantOnly : Bool) (J : Fin d → (Mat →ₗ[ℂ] Mat)),\n        ((∀ x, (choi (J x)).PosSemidef) ∧\n          (∀ ρ : Mat, (∑ x : Fin d, J x ρ) = channel ρ) ∧\n          (∀ (x : Fin d) (ρ : Mat), Matrix.trace (J x ρ) = Matrix.trace (ρ * meter x)) ∧\n          (covariantOnly = true →\n            ∀ (a b z : Fin d) (ρ : Mat),\n              W a b * J z ρ * Matrix.conjTranspose (W a b) =\n                J (a + z) (W a b * ρ * Matrix.conjTranspose (W a b)))) ↔\n        (∀ (x : Fin d) (ρ : Mat), J x ρ = corner x ρ)\n",
+    "state": "preparing",
+    "target_digest": "4b7362c517d3b950e4c8afb4bcb6163d9445250829b9df83975f8f0b096a8923"
+  },
+  "target_id": "proposition"
+}
