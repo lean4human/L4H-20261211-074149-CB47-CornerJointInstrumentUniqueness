@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included. The discussion following Theorem Four excludes the corner for dimension two.",
+      "clause": "dimension-and-basis",
+      "conclusion": "The domain supplies a basis projection for each cyclic outcome and the full complex matrix algebra for input and output.",
+      "definitions": "Conjugation of a diagonal matrix unit by the basis matrix is the rank-one orthogonal projection onto the corresponding column.",
+      "dependencies": "The representation uses the column characterization of unitary matrices and the diagonal matrix units.",
+      "hypotheses": "The dimension lower bound and the orthonormality expressed by unitarity are the stated domain conditions.",
+      "nonvacuity": "The identity unitary supplies an allowed basis in each dimension, and the source instrument works for every ordered orthonormal basis.",
+      "quantifiers": "Every natural dimension at least three and every unitary matrix of that size are universally quantified. The columns range over all ordered orthonormal bases.",
+      "scope_and_credit": "The sharp meter comes from Equation Two and cyclic indexing from Section Five. The authors identify the corner dimension threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper-boundary meter has a different parameter even at the same minimum channel endpoint. The corner uses the minimum meter parameter.",
+      "clause": "parameter-minima",
+      "conclusion": "The two Lean definitions yield the fixed noisy sharp meter and fixed depolarizing channel used in both instrument classes.",
+      "definitions": "The measurement minimum gives the complementary outcome projection over dimension minus one. The channel minimum gives dimension times trace times identity minus the input, all over dimension squared minus one.",
+      "dependencies": "Equations Three and Six are specialized using the minimum admissible parameters given on page fifteen.",
+      "hypotheses": "Both minimum substitutions hold simultaneously. The dimension bound ensures the denominators are nonzero.",
+      "nonvacuity": "Theorem Four gives compatibility at the corner throughout the allowed range, and Equation Forty-Six supplies a joint instrument.",
+      "quantifiers": "After fixing the dimension, both marginal parameters are fixed. The generic real parameters in the reading explain the two noise models.",
+      "scope_and_credit": "The source authors give both parameter minima. The Lean definitions are their algebraically simplified corner specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor dimension minus two is one at the first allowed dimension, so the same expression covers that boundary case.",
+      "clause": "corner-formula",
+      "conclusion": "The Lean corner function gives the same outcome maps as Equation Forty-Six, with the same factors, signs and multiplication order.",
+      "definitions": "The outer factor scales all three terms. The inner terms are the signed projection sum, the diagonal trace-weighted sum with its distinguished subtraction, and the trace against the complement times identity.",
+      "dependencies": "The terms use matrix operations, ordinary trace, complex scalar multiplication and the finite sum over basis projections.",
+      "hypotheses": "The expression uses the chosen basis projections and the dimension bound. It takes arbitrary inputs without a normalization hypothesis.",
+      "nonvacuity": "The paper gives the corner joint instrument on page twenty-four and its Weyl-covariant representation on page twenty-nine.",
+      "quantifiers": "For each dimension, basis and cyclic outcome in scope, the prescribed map acts on every complex input matrix.",
+      "scope_and_credit": "The displayed family is the source authors’ Equation Forty-Six. Its construction establishes the candidate’s membership in both classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The criterion includes dimension three. Swapping the two coordinate factors permutes both rows and columns and preserves positive semidefiniteness.",
+      "clause": "complete-positivity",
+      "conclusion": "The finite-dimensional Choi criterion identifies the Lean predicate with complete positivity of each complex-linear outcome map.",
+      "definitions": "An output row and input row label the paired Choi row. An output column and input column label the paired column. Each entry comes from evaluating the associated input matrix unit.",
+      "dependencies": "The equivalence uses the finite-dimensional Choi criterion for full complex matrix algebras with their standard matrix units.",
+      "hypotheses": "Positive semidefiniteness of the Choi matrix is required in both instrument classes, with linearity encoded in the type.",
+      "nonvacuity": "Page twenty-nine realizes the candidate as an instrument from a positive vector measure, furnishing completely positive outcome maps.",
+      "quantifiers": "Candidates range over families of complex-linear maps, and Choi positivity is required at every cyclic outcome.",
+      "scope_and_credit": "Page five defines an instrument using completely positive outcome maps. The Choi condition expresses that same requirement in coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The operators are compared on all matrices, including zero and non-Hermitian inputs. The trace pairing is nondegenerate on the full complex algebra.",
+      "clause": "marginal-laws",
+      "conclusion": "The Lean equalities express the two joint-instrument marginal laws for the corner meter and channel.",
+      "definitions": "The sum of evaluated maps is evaluation of their sum, and the trace pairing with the meter gives the adjoint outcome map applied to identity.",
+      "dependencies": "Equation Nineteen uses the adjoint convention on page five. Nondegeneracy of the trace pairing identifies its measurement law with the displayed identity.",
+      "hypotheses": "Both laws are imposed together with complete positivity. The prescribed sum is a channel and supplies the required normalization.",
+      "nonvacuity": "The corner candidate satisfies both marginals for each permitted dimension and basis, as stated on pages twenty-four and thirty-two.",
+      "quantifiers": "The channel identity holds for every complex matrix input. The measurement identity holds for each input at each outcome.",
+      "scope_and_credit": "The paper gives the joint-instrument laws and fixes their two parameter values in its corner construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Wraparound is modular. A different primitive root reindexes the second Weyl coordinate and preserves the covariant class.",
+      "clause": "weyl-operators",
+      "conclusion": "The operator sends each basis vector to its shifted vector times the prescribed phase, as in Equation Fifty-Three.",
+      "definitions": "Each column in basis coordinates has one nonzero phase at the row shifted by the first Weyl coordinate. Its exponent is the second coordinate times the column label.",
+      "dependencies": "The construction uses modular finite addition, natural powers of the root, and conjugation by the ordered basis matrix.",
+      "hypotheses": "The exponential is a primitive root, consistent with the source Fourier character relation. The matrix is conjugated back from basis coordinates.",
+      "nonvacuity": "For every permitted basis and dimension the shift and phase matrices are unitary. The two zero coordinates yield the identity.",
+      "quantifiers": "Both Weyl coordinates and the basis-coordinate labels range over the cyclic group of order equal to the dimension.",
+      "scope_and_credit": "Equation Fifty-Three gives the Weyl operators. Equation Sixty-Four identifies the character orthogonality of the primitive root convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All modular outcomes are included, including wraps of the shift. The covariance identity is imposed on all input matrices.",
+      "clause": "weyl-covariance",
+      "conclusion": "The equation matches Equation Fifty-Six, including the positive shift of the outcome and both adjoints on the right of their products.",
+      "definitions": "On the left the Weyl operator conjugates the outcome at the original label. On the right it conjugates the input and the first Weyl coordinate translates the label.",
+      "dependencies": "The condition uses the Weyl matrices from Equation Fifty-Three together with matrix adjoints and the modular outcome operation.",
+      "hypotheses": "The Boolean imposes the additional covariance condition exactly when true. All candidates remain subject to complete positivity and both marginals.",
+      "nonvacuity": "Page twenty-nine places the corner instrument in the Weyl-covariant class. The symmetrization lemma also supplies a covariant instrument when the marginals are compatible.",
+      "quantifiers": "The restricted branch universally quantifies both Weyl coordinates, the outcome and the input. The unrestricted branch imposes both marginals and complete positivity.",
+      "scope_and_credit": "The Boolean records the source authors’ covariant restriction and unrestricted question for the same specified corner instrument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes dimension three at the simultaneous minimum endpoints. Any counterexample to uniqueness must satisfy membership in its selected class.",
+      "clause": "pointwise-uniqueness",
+      "conclusion": "The forward implication is uniqueness and the reverse implication is membership of the prescribed instrument, which the source construction gives.",
+      "definitions": "The left side gives membership in the selected instrument class. The right side means equality of each outcome map with the specified family on the full input algebra.",
+      "dependencies": "The equation and its reverse use the specified construction and marginal laws. A noncovariant competitor would leave the restricted uniqueness question undecided.",
+      "hypotheses": "The instrument conditions comprise complete positivity, both fixed marginals and the Weyl condition when the restricted class is selected.",
+      "nonvacuity": "The corner instrument is valid and Weyl covariant by the source, so it belongs to both classes for each allowed dimension and basis.",
+      "quantifiers": "For every allowed dimension, basis, Boolean choice and family, pointwise equality quantifies over each outcome and every complex input matrix.",
+      "scope_and_credit": "The authors raise both scopes for the corner on page thirty-three. The neighbouring lower arc question has a different reference instrument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed81c24a2cf17936e689fd5a4723afaec4a2e22d3b6b91795fcdd3af48222067",
+  "repository": "lean4human/L4H-20261211-074149-CB47-CornerJointInstrumentUniqueness",
+  "reviewer_operation": "site-review-23d2Ng2CJQflLI4Ae2_MlKGcVnyyFaJL-nAlQCYLvec",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Section Five on pages thirty-two and thirty-three identifies the corner construction of Equation Forty-Six on page twenty-four. Theorem Four gives the eligible dimensions and pages twenty-six through twenty-nine give the Weyl construction. The eight anchors cover dimensions and basis, parameter minima, the complete prescribed formula, complete positivity, both marginals, Weyl operators, covariance, and pointwise uniqueness in both classes. The source existence and covariance support the reverse direction in both classes. The upper boundary and lower arc refer to separately specified instruments and are outside the frozen corner proposition.",
+  "source_digest": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181",
+  "target_id": "proposition"
+}
