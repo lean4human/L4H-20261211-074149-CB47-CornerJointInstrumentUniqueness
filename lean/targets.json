@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074149-CB47-CornerJointInstrumentUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "At the corner $(m_1,m_2)$, the joint instrument constructed in Equation Forty-Six of the paper is\n$$\n\\begin{aligned}\n\\overline{J}_x(\\rho)=\\frac{1}{d^2-1}\\Bigg(&\n  \\frac{Q(x)\\rho+\\rho Q(x)-\\rho}{d-2}\\\\\n  &+\\frac{\\displaystyle\\sum_{z\\in\\mathbb Z_d}\\operatorname{tr}(\\rho Q(z))Q(z)\n       -d\\operatorname{tr}(\\rho Q(x))Q(x)}{(d-1)(d-2)}\\\\\n  &+\\frac{d}{d-1}\\operatorname{tr}\\bigl(\\rho(I-Q(x))\\bigr)I\\Bigg).\n\\end{aligned}\n$$\n\nFor every $d\\ge 3$ and every ordered orthonormal basis, is $\\overline J$ the only joint instrument for $Q_{m_1}$ and $I_{m_2}$? Is it the only one within the class of Weyl-covariant joint instruments for those same marginals? In either class, uniqueness means equality of the outcome maps at every outcome and on every input matrix.",
+          "title": "Uniqueness of the corner joint instrument for a noisy sharp meter and a depolarizing channel",
+          "value": "Determines whether fixing the most negative admissible measurement and channel parameters singles out the authors’ corner instrument, both for all joint instruments and in the Weyl-covariant class."
+        },
+        "zh": {
+          "statement": "论文式四十六给出的角点 $(m_1,m_2)$ 联合仪器为\n$$\n\\begin{aligned}\n\\overline{J}_x(\\rho)=\\frac{1}{d^2-1}\\Bigg(&\n  \\frac{Q(x)\\rho+\\rho Q(x)-\\rho}{d-2}\\\\\n  &+\\frac{\\displaystyle\\sum_{z\\in\\mathbb Z_d}\\operatorname{tr}(\\rho Q(z))Q(z)\n       -d\\operatorname{tr}(\\rho Q(x))Q(x)}{(d-1)(d-2)}\\\\\n  &+\\frac{d}{d-1}\\operatorname{tr}\\bigl(\\rho(I-Q(x))\\bigr)I\\Bigg).\n\\end{aligned}\n$$\n\n对每个 $d\\ge 3$ 和每组有序标准正交基，$\\overline J$ 是否为 $Q_{m_1}$ 与 $I_{m_2}$ 的唯一联合仪器？若只考虑具有同样边缘的 Weyl 协变联合仪器，它是否唯一？在任一类别中，唯一性都指每个结果对应的映射在所有输入矩阵上相等。",
+          "title": "含噪锐测量与去极化信道在角点的联合仪器唯一性",
+          "value": "确定同时固定测量与信道各自最小容许参数时，作者构造的角点仪器是否唯一，并考察仅限 Weyl 协变仪器时的唯一性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claudio Carmeli",
+          "Teiko Heinosaari",
+          "Alessandro Toigo"
+        ],
+        "locator": "ArXiv preprint of February twenty-seventh, twenty twenty-five. Section Five, final paragraph on page thirty-three, asks about the instrument in Equation Forty-Six on page twenty-four. Equation Nineteen gives the marginals and Equation Fifty-Six gives covariance.",
+        "path": "README.md",
+        "prior_credit": "Carmeli, Heinosaari, and Toigo constructed the corner instrument, determined its compatibility range, and raised the uniqueness question for joint instruments, including the Weyl-covariant class.",
+        "revision": "c53b5ef6b22a3fd067a7be7b6ad5628bcff3956a",
+        "sha256": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181"
+      },
+      "state": "preparing",
+      "target_digest": "4b7362c517d3b950e4c8afb4bcb6163d9445250829b9df83975f8f0b096a8923"
+    }
+  }
 }
