@@ -24,6 +24,30 @@
           "value": "确定同时固定测量与信道各自最小容许参数时，作者构造的角点仪器是否唯一，并考察仅限 Weyl 协变仪器时的唯一性。"
         }
       },
+      "review": {
+        "boundary_cases": "The corner is compatible exactly in dimensions at least three. The first eligible dimension is included and all denominators of the corner formula are nonzero in the stated range.",
+        "correspondence": {
+          "conclusion": "In each class, membership is equivalent to agreeing with the specified corner instrument at every outcome on every matrix input. The reverse direction uses the source construction and its covariance.",
+          "correspondence": "The three summands and coefficients are those of Equation Forty-Six. The marginal sum and trace pairing express Equation Nineteen. The finite shift, phase and conjugation express Equations Fifty-Three and Fifty-Six.",
+          "definitions": "Columns of the unitary matrix represent an ordered orthonormal basis. Conjugating a diagonal matrix unit gives the basis projection. The target specializes the noisy meter and depolarizing channel to their minimum admissible parameters and expresses complete positivity by the Choi criterion.",
+          "hypotheses": "The dimension is at least three. Candidates consist of complex-linear maps with positive semidefinite Choi matrices and the two designated marginals. Weyl covariance is required exactly in the restricted class.",
+          "reviewer": "site-review-23d2Ng2CJQflLI4Ae2_MlKGcVnyyFaJL-nAlQCYLvec",
+          "scope": "The target covers the simultaneous parameter minima. The lower arc of Equation Forty-Four and the upper boundary of Equation Forty-Three correspond to separate questions.",
+          "source_statement": "The final paragraph of Section Five on page thirty-three asks if the corner instrument of Equation Forty-Six is unique and explicitly asks about uniqueness within the Weyl covariant class. The same paragraph separately refers to a lower arc instrument."
+        },
+        "dependencies": "The formulation uses the finite matrix Choi criterion, trace-adjoint pairing, and Weyl shift and phase matrices. The adjacent upper boundary proof concerns a separate meter parameter and formula.",
+        "domains": "Natural dimensions starting at three cover the relevant integer dimensions. Finite indices with modular addition represent cyclic outcomes. Inputs and outputs are all square complex matrices of the chosen dimension.",
+        "evidence": {
+          "audit_sha256": "4aaa2516ba99d49260d9f731e4517004881499a6ad8b3aa76c728843e45a59e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed81c24a2cf17936e689fd5a4723afaec4a2e22d3b6b91795fcdd3af48222067"
+        },
+        "nonvacuity": "Pages twenty-four and thirty-two establish the existence of the corner joint instrument. Page twenty-nine identifies the specified instrument as Weyl covariant, supplying an element of each class.",
+        "preparer": "site-publication-c53b5ef6b22a3fd067a7be7b6ad5628bcff3956a",
+        "reviewer": "site-review-23d2Ng2CJQflLI4Ae2_MlKGcVnyyFaJL-nAlQCYLvec",
+        "source_sha256": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181",
+        "target_digest": "4b7362c517d3b950e4c8afb4bcb6163d9445250829b9df83975f8f0b096a8923"
+      },
       "source": {
         "authors": [
           "Claudio Carmeli",
@@ -36,7 +60,7 @@
         "revision": "c53b5ef6b22a3fd067a7be7b6ad5628bcff3956a",
         "sha256": "7b01525863434487678f17b804183ff64e7641a6495c854332f945ada3224181"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b7362c517d3b950e4c8afb4bcb6163d9445250829b9df83975f8f0b096a8923"
     }
   }
